@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #af2127;
+  color: #fff8e9;
+  font-family: 'Outfit', Arial, sans-serif;
+}
+
+/* Barra do topo */
+.navbar {
+  background: #8f1b20;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.nav-container {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.nav-logo {
+  font-family: "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff8e9;
+  text-decoration: none;
+}
+
+/* Hamburger */
+.hamburger { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 5px; 
+  padding: 5px; 
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span { 
+  width: 25px; 
+  height: 3px; 
+  background: #fff8e9; 
+  border-radius: 2px; 
+  transition: all 0.3s ease;
+}
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Menu dropdown */
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #8f1b20;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  width: 200px;
+}
+.nav-menu.active {
+  max-height: 300px;
+}
+.nav-menu a {
+  display: block;
+  color: #fff8e9;
+  text-decoration: none;
+  padding: 15px 25px;
+  font-size: 16px;
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(255,248,233,0.1);
+}
+.nav-menu a:last-child {
+  border-bottom: none;
+}
+.nav-menu a:hover {
+  background: #7a171b;
+}
+
+.container-red {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 38px;
+  margin: 40px 0 10px;
+  font-weight: bold;
+}
+p {
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: justify;
+}
+img.logo {
+  max-width: 200px;
+  width: 40%;
+  display: block;
+  margin: 0 auto 20px;
+}
+.line {
+  width: 100px;
+  height: 2px;
+  margin: 25px auto;
+  background: linear-gradient(to right, transparent, #fff8e9, transparent);
+}
+
+/* Card Quem Somos */
+.card {
+  background: #fff8e9;
+  color: #af2127;
+  max-width: 700px;
+  margin: 50px auto 25px;
+  padding: 40px 40px 30px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.card h2 { margin-top: 0; }
+.card p { margin-bottom: 25px; }
+.foto-equipe {
+  width: 100%;
+  border-radius: 15px;
+  display: block;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Funcionalidades */
+.funcionalidades-section { margin-top: 50px; }
+.section-subtitle {
+  font-size: 18px;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  text-align: center;
+}
+.func-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+.func-card {
+  background: #fff8e9;
+  color: #af2127;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.func-card:hover { transform: translateY(-6px); }
+.func-icon { margin-bottom: 15px; }
+.func-icon svg { stroke: #af2127; }
+.func-card h3 {
+  font-family: "Times New Roman", serif;
+  font-size: 24px;
+  margin: 10px 0 12px;
+}
+.func-card p {
+  font-size: 16px;
+  text-align: center;
+  color: #8f1b20;
+}
+
+/* Seção dos direitos */
+.direitos-wrapper {
+  background: #af2127;
+  color: #fff8e9;
+  padding: 50px 0 0;
+}
+.container-beige {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 20px;
+}
+.direitos-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #fff8e9;
+}
+.line-beige {
+  width: 100px;
+  height: 2px;
+  margin: 25px auto;
+  background: linear-gradient(to right, transparent, #fff8e9, transparent);
+}
+
+/* Acordeão das leis */
+.accordion-item {
+  background: #fff8e9;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.accordion-header {
+  width: 100%;
+  background: #8f1b20;
+  border: none;
+  padding: 20px 25px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff8e9;
+}
+.accordion-header:hover { background: #7a171b; }
+.arrow {
+  transition: transform 0.3s ease;
+  font-size: 18px;
+}
+.accordion-header.active .arrow { transform: rotate(180deg); }
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  background: #fff8e9;
+  color: #8f1b20;
+  padding: 0 25px;
+}
+.accordion-content.active {
+  max-height: 1500px;
+  padding: 20px 25px 25px;
+}
+.accordion-content h4 {
+  font-size: 18px;
+  margin: 15px 0 8px;
+  color: #af2127;
+}
+.accordion-content p, .accordion-content li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #8f1b20;
+}
+.accordion-content ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+.content-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(143, 27, 32, 0.2);
+  margin: 20px 0;
+}
+
+/* Ouvidoria */
+.ouvidoria-section { 
+  margin-top: 50px;
+  padding-bottom: 60px;
+}
+.ouvidoria-section .card h2 {
+  color: #af2127;
+}
+.ouvidoria-section .card p {
+  text-align: center;
+  color: #8f1b20;
+  margin-bottom: 30px;
+}
+.forms-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 130%;
+}
+.forms-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 15px;
+}
+
+/* Rodapé FINAL */
+.footer {
+  background: #8f1b20;
+  color: #fff8e9;
+  padding: 40px 20px;
+}
+.footer-content {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 30px;
+}
+.footer-left {
+  flex: 1;
+}
+.footer-left h3 {
+  font-family: "Times New Roman", serif;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.footer-left p {
+  font-size: 15px;
+  text-align: left;
+  margin: 0;
+  opacity: 0.85;
+}
+.footer-right {
+  flex: 1;
+  text-align: right;
+}
+.footer-right p {
+  margin: 0;
+  text-align: right;
+}
+.footer-school {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px !important;
+}
+.footer-info {
+  font-size: 14px;
+  opacity: 0.8;
+  line-height: 1.5;
+  margin-bottom: 4px !important;
+}
+.footer-contato {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-contato a {
+  color: #fff8e9;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.footer-contato a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,248,233,0.15);
+  text-align: center;
+  padding-top: 18px;
+  max-width: 900px;
+  margin: auto;
+}
+.footer-bottom p {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* Desktop: altura fixa */
+@media (min-width: 768px) {
+  .forms-wrapper {
+    padding-top: 0;
+    height: 650px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .container-red, .container-beige { padding: 20px 15px; }
+  h2 { font-size: 28px; margin-top: 25px; }
+  p { font-size: 16px; }
+  .card { padding: 25px 20px; margin: 30px auto 20px; width: 95%; }
+  img.logo { width: 50%; max-width: 150px; }
+  .func-cards-grid { grid-template-columns: 1fr; gap: 20px; }
+  .accordion-header { font-size: 18px; padding: 15px 20px; }
+  .nav-menu { width: 100%; right: 0; }
+  .direitos-wrapper { padding: 40px 0 0; }
+  .ouvidoria-section { padding-bottom: 40px; }
+  .footer {
+    padding: 35px 20px;
+  }
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+  .footer-left, .footer-right {
+    flex: none;
+    width: 100%;
+  }
+  .footer-left h3, .footer-left p, 
+  .footer-right p, .footer-school, .footer-info {
+    text-align: center !important;
+  }
+  .footer-contato {
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">ECO</a>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <a href="#inicio">Início</a>
+      <a href="#quem-somos">Quem Somos</a>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#direitos">Seus Direitos</a>
+      <a href="#ouvidoria">Ouvidoria</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-red" id="inicio">
+  <img src="logo.jpeg" alt="Logo ECO" class="logo">
+
+  <h2>O que é o ECO?</h2>
+  <p>O ECO é uma plataforma educativa que integra informação e escuta, promovendo a cidadania no ambiente escolar. Aqui, os estudantes conhecem seus direitos e têm um espaço seguro e anônimo para se expressar, contribuindo para uma convivência mais democrática.</p>
+  <div class="line"></div>
+
+  <div class="card" id="quem-somos">
+    <h2>Quem somos?</h2>
+    <p>Somos alunos da 2ª série de Informática da EEEP Raimundo Célio Rodrigues. Com orientação do professor Victor Barros, criamos o ECO porque acreditamos que todo estudante merece ser ouvido e conhecer seus direitos. Nosso projeto usa tecnologia para dar voz a quem faz a escola acontecer: você.</p>
+    <img src="foto grupo.jpeg" alt="Equipe ECO" class="foto-equipe">
+  </div>
+  <div class="line"></div>
+
+  <!-- Funcionalidades -->
+  <section class="funcionalidades-section" id="funcionalidades">
+    <h2>Funcionalidades Principais</h2>
+    <p class="section-subtitle">O que o ECO faz pra transformar sua escola</p>
+    <div class="func-cards-grid">
+      <div class="func-card">
+        <div class="func-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Canal anônimo</h3>
+        <p>Relate problemas ou dê sugestões sem se identificar. Sua voz, sua segurança.</p>
+      </div>
+      <div class="func-card">
+        <div class="func-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3>Direitos</h3>
+        <p>Entenda seus direitos e deveres como estudante de forma simples e acessível.</p>
+      </div>
+      <div class="func-card">
+        <div class="func-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3>Central de dúvidas</h3>
+        <p>Tire suas dúvidas sobre regras, projetos ou situações da escola. A gente responde.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Parte vermelha com as leis -->
+<div class="direitos-wrapper" id="direitos">
+  <div class="container-beige">
+    <section class="direitos-section">
+      <h2>Conheça os seus direitos</h2>
+      <p>Como pessoa, adolescente voce tem direitos e deveres. Nessa seção, voce aprenderá sobre eles de maneira simples.</p>
+      <div class="line-beige"></div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Art. 4º da Constituição Federal</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>O Brasil não aceita nem apoia racismo ou terrorismo, nem dentro nem fora do país. O país deve sempre se posicionar contra esse tipo de comportamento.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Art. 5º da Constituição Federal</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Todos são iguais perante a lei, sem distinção de qualquer natureza. São garantidos aos brasileiros e estrangeiros que moram nele direitos básicos como vida, liberdsde, igualdade, segurança e a proteção de bens.</p>
+          <h4>Seus direitos básicos:</h4>
+          <ul>
+            <li><b>Liberdade:</b> Você pode se expressar, escolher sua religião e fazer suas escolhas, dessde que respeitadas as leis.</li>
+            <li><b>Igualdade:</b> Todo cidadão igualmente, sendo o racismo considerado um crime grave.</li>
+            <li><b>Justiça:</b> Ninguém pode ser preso sem motivo (base legal). Você tem direito de se defender e é inocente até provarem o contrário.</li>
+            <li><b>Privacidade:</b> Sua vida, sua honra e sua imagem devem ser respeitadas e protegidas.</li>
+            <li><b>Propriedade:</b> Você tem direito aos seus bens, desde que use de forma correta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Art. 6º da Constituição Federal</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Toda pessoa tem direito ao básico, como a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança e se divertir. Também garante a proteção para mães, crianças e pessoas que estão em situação de vulnerabilidade. </p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>ECA - Estatuto da Criança e do Adolescente</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>O ECA (Estatuto da Criança e do Adolescente) existe para garantir que crianças e adolescentes tenham todos os direitos protegidos e sejam prioridade na sociedade.</p>
+          <h4>Seus direitos no ECA:</h4>
+          <ul>
+            <li><b>Vida e saúde:</b> Crianças e adolescentes devem ter acesso à saúde e condições dignas para crescer bem.</li>
+            <li><b>Respeito:</b> Ninguém pode te humilhar, bater ou te tratar mal.</li>
+            <li><b>Proteção:</b> Você não pode sofrer violência, abandono ou exploração.</li>
+            <li><b>Educação:</b> Direito de estudar e ser respeitado na escola.</li>
+            <li><b>Família:</b> Direito de crescer com apoio da família e da comunidade.</li>
+          </ul>
+          <p><b>Quem protege você:</b> família, escola, sociedade e governo. Todo mundo tem essa responsabilidade.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei nº 14.811/2024 - Proteção na Escola</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Essa lei existe para garantir que a escola seja um lugar seguro para crianças e adolescentes, combatendo qualquer tipo de violência e instituindo políticas de prevenção ao abuso e exploração sexual.</p>
+          <h4>O que a escola deve fazer:</h4>
+          <ul>
+            <li>Criar regras pra evitar violência e agir quando acontecer.</li>
+            <li>Preparar professores para lidar com esses casos.</li>
+            <li>Ter protocolos de proteção.</li>
+          </ul>
+          <h4>O que virou crime:</h4>
+          <ul>
+            <li><b>Bullying:</b> Intimidação repetitiva agora é crime.</li>
+            <li><b>Cyberbullying:</b> É mais grave. Pode dar prisão de 2 a 4 anos.</li>
+            <li><b>Na internet:</b> Incentivar automutilação ou suicídio online pode virar crime hediondo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei do Racismo - Lei nº 7.716/1989</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>É crime tratar alguém diferente ou inferior por causa da cor, origem, religião ou etnia.</p>
+          <h4>O que é proibido:</h4>
+          <ul>
+            <li><b>No trabalho:</b> Negar emprego, impedir promoção ou tratar diferente.</li>
+            <li><b>Em lugares:</b> Barrar você em loja, restaurante, ônibus, escola ou recusar atendimento.</li>
+            <li><b>Na internet:</b> Fazer comentário racista ou espalhar preconceito.</li>
+          </ul>
+          <p><b>Punição:</b> Pode dar prisão de 1 a 5 anos, multa e até perda de cargo público.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei nº 14.532/2023 - Atualização mais recente da Lei do Racismo</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Essa lei atualiza a Lei do Racismo, deixando as punições mais sérias e amplas.</p>
+          <h4>O que mudou:</h4>
+          <ul>
+            <li><b>Injúria racial:</b> Antes tratada como um crime "separado", agora tratada como racismo e com pena de 2 a 5 anos + multa.</li>
+            <li><b>Na internet:</b> Comentário racista online aumenta a punição.</li>
+            <li><b>Piada racista:</b> Mesmo sendo "brincadeira", continua sendo crime.</li>
+            <li><b>Racismo religioso:</b> Desrespeitar a religião de alguém agora é crime claro.</li>
+            <li><b>Funcionário público:</b> Se cometer racismo no trabalho, a pena aumenta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Homofobia é crime no Brasil</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>O Art. 5º da Constituição Federal esclarece que todos são iguais perante a lei, sem nenhuma distinção. O Art. 4º demonstra que o país deve se posicionar contra qualquer forma de preconceito. Além disso, a Lei nº 7.716/89 dá punições para discriminações por raça, cor, etnia, religião ou origem. Com uma atualização em 2023, pela Lei nº 14.532, as punições ficaram mais rigorosas. <br> <br>A homofobia não tem uma lei específica e, apesar de não estar escrita originalmente dentro dessas leis, passou a ser considerada crime pelo Supremo Tribunal Federal, determinando que atitudes que sejam homofóbicas e transfóbicas serão punidas com base na Lei do Racismo. Dessa forma, buscando garantir proteção à população LGBTQIA+.</p>
+          <p>Ou seja: ofender, agredir ou discriminar alguém por ser LGBTQIA+ dá cadeia. A Constituição garante que todos são iguais e devem ser respeitados.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei da Importunação Sexual - Lei nº 13.718/2018</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Essa lei existe para proteger a liberdade sexual das pessoas, punindo atitudes de caráter sexual feitas sem consentimento.</p>
+          <p><b>Punição:</b> 1 a 5 anos de prisão.</p>
+          <h4>Também é crime:</h4>
+          <ul>
+            <li>Compartilhar fotos ou vídeos íntimos de alguém sem permissão.</li>
+            <li>Estupro coletivo e estupro "corretivo" têm pena ainda maior.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei nº 13.104/2015 – Feminicídio</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Feminicídio é quando uma mulher é morta por ser mulher, seja por violência dentro de casa ou por preconceito/ódio contra mulheres.</p>
+          <h4>Quando é feminicídio:</h4>
+          <ul>
+            <li>Violência doméstica e familiar</li>
+            <li>Menosprezo ou discriminação à condição de mulher</li>
+          </ul>
+          <h4>Punição:</h4>
+          <ul>
+            <li>É homicídio qualificado, ou seja, mais grave</li>
+            <li>É crime hediondo</li>
+          </ul>
+          <h4>Quando a pena aumenta:</h4>
+          <ul>
+            <li>Durante a gravidez ou após o parto</li>
+            <li>Contra menor de 14, idosa ou pessoa com deficiência</li>
+            <li>Na presença de familiares da vítima</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          <span>Lei Maria da Penha - Lei nº 11.340/2006</span>
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>Essa lei protege mulheres contra violência dentro de casa ou em relacionamentos.</p>
+          <h4>Tipos de violência que a lei reconhece:</h4>
+          <ul>
+            <li>Física, psicológica, sexual, moral e patrimonial.</li>
+          </ul>
+          <h4>Proteção imediata:</h4>
+          <ul>
+            <li>Afastar o agressor, proibir contato e dar proteção policial.</li>
+          </ul>
+          <p><b>Apoio:</b> A vítima tem direito a ajuda psicológica, social e jurídica do Estado.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Seção Ouvidoria -->
+    <div class="ouvidoria-section" id="ouvidoria">
+      <div class="card">
+        <h2>Canal de Ouvidoria ECO</h2>
+        <p>Esse espaço é seu. Relate problemas, faça denúncias ou envie sugestões de forma 100% anônima. Sua identidade não será coletada.</p>
+        
+        <div class="forms-wrapper">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf_8pY5cRPSQZ4zGl_b2K6pJVrPXdvSZ5ToPeifb-nwN7QUHw/viewform?embedded=true" 
+                  frameborder="0" 
+                  marginheight="0" 
+                  marginwidth="0">
+            Carregando…
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Rodapé -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>ECO</h3>
+      <p>Por uma escola mais justa e com voz.</p>
+    </div>
+    
+    <div class="footer-right">
+      <p class="footer-school">EEEP Raimundo Célio Rodrigues</p>
+      <p class="footer-info">2ª Série de Informática</p>
+      <p class="footer-info">Orientação: Prof. Victor Barros</p>
+      <div class="footer-contato">
+        <a href="mailto:projetoeco4@gmail.com">projetoeco4@gmail.com</a>
+        <a href="https://instagram.com/eco_rcr" target="_blank">@eco_rcr</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 Projeto ECO. Feito por alunos, para alunos.</p>
+  </div>
+</footer>
+
+<script>
+// Menu hamburger
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+  });
+});
+
+document.querySelectorAll('.accordion-header').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    btn.nextElementSibling.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>
